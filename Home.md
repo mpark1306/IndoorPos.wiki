@@ -31,29 +31,4 @@ Formålet med projektet er at få flere ESP32-enheder til at kommunikere trådl�
 Hvad er lavet
 Arduino-strengforståelse
 Gennemgang af forskellen på C++- og Arduino-strenge.
-Fejl som "RSSI:" + rssi blev identificeret og løst ved brug af String(rssi).
-ESP-NOW mesh implementeret
-Initialisering af ESP-NOW og Wi-Fi station mode.
 
-Synkronisering af kanal via esp_wifi_get_channel().
-
-MAC-adresser gemmes i array for nem håndtering af mesh-enheder.
-
-Callback-funktioner til både sending og modtagelse.
-
-Automatisk tilføjelse af peers, ekskluderer sig selv.
-
-Heartbeat-pakker med timestamp sendes hvert 2. sekund.
-
-Data logges i Serial Monitor for debug og bekræftelse.
-
-Nøglefunktioner i koden
-Heartbeat-interval: 2000 ms (2 sekunder).
-
-ESP-NOW peers: Peers gemmes i array, og tilføjes dynamisk.
-
-ESP-NOW callback-funktioner: Viser sendestatus og modtager data.
-
-Wi-Fi kanal-synkronisering: Brug af esp_wifi_get_channel() sikrer kompatibilitet med Wi-Fi AP.
-
-Stabil flash-initialisering: Brug af nvs_flash_init() og fejlhåndtering
