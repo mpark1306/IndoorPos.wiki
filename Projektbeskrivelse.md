@@ -37,6 +37,22 @@ PyShow-systemet bruger flere ESP32-enheder som "ankre" (anchors) til at opfange 
 ### 1. Unik MAC-adresse pr. ESP32
 Sæt en unik MAC-adresse på hver ESP32, så de matcher Python-scriptets ANCHORS:
 
+**Find MAC addressen**
+```c++
+#include <WiFi.h>
+
+void setup() {
+  Serial.begin(115200);
+  WiFi.mode(WIFI_STA);  // Set as Station (no WiFi connection needed)
+  Serial.print("ESP32 MAC Address: ");
+  Serial.println(WiFi.macAddress());
+}
+
+void loop() {
+  // Nothing here
+}
+```
+**Indsæt i koden**
 ```cpp
 // Eksempel (Arduino-style)
 uint8_t newMAC[] = {0xE8, 0x6B, 0xEA, 0xD4, 0x30, 0x34}; // Anchor A
