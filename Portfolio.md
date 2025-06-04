@@ -8,6 +8,7 @@
 
 # Matplotlib.pyplot og .animation
 I vores program bruger vi matplotlib.pyplot til at vise data som grafer, hvilket gør det nemt at visualisere vores data opsamling fra esp-32'erne. For at gøre visningen dynamisk anvender vi matplotlib.animation, som løbende opdaterer grafen i takt med, at nye data modtages. Det giver mulighed for at præsentere realtidsdata på en overskuelig og interaktiv måde. Kombinationen af de to moduler gør dataanalysen mere brugervenlig og visuel.
+
 ---
 
 
