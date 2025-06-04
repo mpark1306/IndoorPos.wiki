@@ -6,6 +6,12 @@
 1. I den oprindelige løsning med ESP-NOW kommunikerede enhederne direkte med hinanden, men de kunne ikke snakke med hinanden. I den nye løsning benyttes en router, hvor enhederne sender data via routeren til en lokal server, som præsenterer de indkomne data.
 2. Problemet blev løst ved at give ESP32-enheden strøm fra en powerbank/batteri. Herefter fungerede forbindelsen til serveren som forventet.
 
+---
+
+
+
+# Logbog
+
 ### Mandag d. 26/05/2025
 Gruppeoprettelse
 Der er dannet en projektgruppe med 4 personer.
