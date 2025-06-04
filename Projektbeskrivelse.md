@@ -8,6 +8,8 @@
 - [Tips og tricks](#tips-og-tricks)
 
 ---
+## OBS!
+Projektet er et "rough draft"! Der er mange ting man kan gøre bedre, flottere og mere præcist, men grundet tidsbegrænsning har vi restrikteret projektet.
 
 ## Systemoversigt
 
