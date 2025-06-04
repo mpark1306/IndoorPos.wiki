@@ -109,7 +109,7 @@ ANCHORS = {
 ### 3. Start scriptet
 Kør scriptet på PC’en:
 ```sh
-python show.py
+python Run.py
 ```
 
 ### 4. Visualisering
@@ -117,27 +117,3 @@ python show.py
 - **Røde cirkler:** Trilatererede positioner (set af 3+ anchors)
 - **Gule trekanter:** Approximerede positioner (set af 1-2 anchors)
 - **Fadede røde cirkler:** Sidst kendte position (op til 10 sekunder gammel)
-
----
-
-## Fejlfinding
-
-- **Ingen punkter på grafen:**  
-  Tjek at alle ESP32 sender UDP-pakker, og at MAC-adresser er korrekt sat op.
-- **Kun approximerede punkter:**  
-  Enheder bliver kun set af 1-2 anchors. Flyt anchors tættere sammen eller øg `BUFFER_TIME`.
-- **UDP-fejl på ESP32:**  
-  Brug WiFi scanning, ikke promiscuous mode.
-- **Firewall blokerer:**  
-  Åbn UDP-port 5005 på PC’en.
-
----
-
-## Tips og tricks
-
-- Brug uppercase og kolon-separerede MAC-adresser overalt.
-- Kalibrér RSSI-parameteren `A` og `n` for jeres miljø (mål RSSI ved 1 meter afstand).
-- Brug debug-prints i scriptet for at se, hvilke anchors der ser hvilke enheder.
-- Systemet bruger kun 3 anchors ad gangen til trilateration, selvom der er 4 tilgængelige. For multilateration med alle anchors, spørg om hjælp til least-squares løsning.
-
----
