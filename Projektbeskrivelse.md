@@ -11,13 +11,13 @@
 
 ## Systemoversigt
 
-PyShow-systemet bruger flere ESP32-enheder som "ankre" (anchors) til at opfange WiFi-enheder i nærheden. Hver ESP32 sender RSSI-målinger (signalstyrke) for fundne MAC-adresser til en central computer, hvor et Python-script beregner og visualiserer positioner vha. trilateration.
+PyShow-systemet bruger flere ESP32-enheder som "ankre" (anchors) til at opfange WiFi-enheder i nærheden. Hver ESP32 sender RSSI-målinger (signalstyrke) for fundne MAC-adresser til en central computer, hvor et Python-script beregner og visualiserer positioner vha. trilateration. Systemet understøtter nu 4 anchors.
 
 ---
 
 ## Hardwarekrav
 
-- 3 stk. ESP32 (helst samme model)
+- 4 stk. ESP32 (helst samme model)
 - 1 PC på samme WiFi/LAN som ESP32’erne
 - Stabilt WiFi-netværk (samme kanal for alle enheder)
 - (Evt. USB-strømforsyning eller powerbank til ESP32)
@@ -27,7 +27,7 @@ PyShow-systemet bruger flere ESP32-enheder som "ankre" (anchors) til at opfange 
 ## Netværksopsætning
 
 - Alle ESP32 skal være forbundet til samme WiFi som PC’en.
-- PC’en skal have en fast IP-adresse (fx `192.168.0.205`).
+- PC’en skal have en fast IP-adresse (fx `192.168.0.204`).
 - UDP-port 5005 skal være åben på PC’en (Windows Firewall: tillad indgående på port 5005).
 
 ---
@@ -42,14 +42,14 @@ Sæt en unik MAC-adresse på hver ESP32, så de matcher Python-scriptets ANCHORS
 uint8_t newMAC[] = {0xE8, 0x6B, 0xEA, 0xD4, 0x30, 0x34}; // Anchor A
 esp_wifi_set_mac(WIFI_IF_STA, newMAC);
 ```
-Gentag for Anchor B og C med de relevante MAC-adresser.
+Gentag for Anchor B, C og D med de relevante MAC-adresser.
 
 ### 2. UDP-opsætning
 ESP32’en skal sende UDP-pakker til PC’ens IP og port 5005:
 
 ```cpp
 WiFiUDP udp;
-udp.beginPacket("192.168.0.205", 5005);
+udp.beginPacket("192.168.0.204", 5005);
 udp.write((uint8_t*)json, strlen(json));
 udp.endPacket();
 ```
@@ -81,9 +81,10 @@ Rediger ANCHORS-dictionary i toppen af scriptet, så MAC-adresser og koordinater
 
 ```python
 ANCHORS = {
-    "E8:6B:EA:D4:30:34": (0.0, 0.0),   # Anchor A
-    "EC:64:C9:85:72:C0": (0.0, 15.0),  # Anchor B
-    "0C:8B:95:76:AD:20": (5.0, 0.0)    # Anchor C
+    "E8:6B:EA:D4:30:34": (0.0, 0.0),    # Anchor A
+    "EC:64:C9:85:72:C0": (0.0, 15.0),   # Anchor B
+    "0C:8B:95:76:AD:20": (5.0, 0.0),    # Anchor C
+    "0C:8B:95:76:1F:00": (15.0, 5.0)    # Anchor D
 }
 ```
 
@@ -97,6 +98,7 @@ python show.py
 - **Blå firkanter:** Anchors
 - **Røde cirkler:** Trilatererede positioner (set af 3+ anchors)
 - **Gule trekanter:** Approximerede positioner (set af 1-2 anchors)
+- **Fadede røde cirkler:** Sidst kendte position (op til 10 sekunder gammel)
 
 ---
 
@@ -110,3 +112,14 @@ python show.py
   Brug WiFi scanning, ikke promiscuous mode.
 - **Firewall blokerer:**  
   Åbn UDP-port 5005 på PC’en.
+
+---
+
+## Tips og tricks
+
+- Brug uppercase og kolon-separerede MAC-adresser overalt.
+- Kalibrér RSSI-parameteren `A` og `n` for jeres miljø (mål RSSI ved 1 meter afstand).
+- Brug debug-prints i scriptet for at se, hvilke anchors der ser hvilke enheder.
+- Systemet bruger kun 3 anchors ad gangen til trilateration, selvom der er 4 tilgængelige. For multilateration med alle anchors, spørg om hjælp til least-squares løsning.
+
+---
