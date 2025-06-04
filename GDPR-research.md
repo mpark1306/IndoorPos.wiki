@@ -24,9 +24,6 @@ Automatisk sletning af data efter brug.
 5. Ingen deling med tredjepart
 Data deles ikke med tredjeparter. Hele systemet kører lokalt, og der benyttes ingen cloud-tjenester eller eksterne databehandlere.
 
-Konklusion
-MAC-adresser behandles forsigtigt i PyShow-systemet ved hjælp af pseudonymisering, automatisk sletning og lokal databehandling. Systemet er udformet i overensstemmelse med GDPR’s krav om dataminimering, sikkerhed og ansvarlighed.
-
 
 
 ## ** Derfor er det lovligt: **
