@@ -29,7 +29,7 @@ MAC-adresser behandles forsigtigt i PyShow-systemet ved hjælp af pseudonymiseri
 
 
 
-Derfor er det lovligt:
+**## Derfor er det lovligt:**
 Kort opbevaringstid og automatisk sletning minimerer risikoen.
 
 Ingen sporing over tid – data kobles ikke til personer eller enheder.
@@ -40,7 +40,7 @@ Ingen deling med tredjeparter, og behandlingen sker lokalt.
 
 Brugere kan informeres om systemets funktion med skiltning.
 
-Det ville blive ulovligt, hvis:
+## **Det ville blive ulovligt, hvis:**
 MAC-adresser gemmes længere eller bruges til sporing/profilering.
 
 Data anvendes til statistik, overvågning eller markedsføring uden samtykke.
