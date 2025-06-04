@@ -38,3 +38,16 @@ Nick er syg.
 - Kode virker, dog ikke med den ene ESP32 unit som er til USB til server-computeren. - Løsning, ESP32 sættes til batteri.
 - Portfolio oprettes med problemstillinger i m. noter fra forløbet.
 - Projektbeskrivelse oprettes.
+
+---
+
+### Tirsdag d. 03/06/2025
+Hjemmearbejdsdag
+
+
+---
+
+### Onsdag d. 04/06/2025
+Vi har tilføjet en fjerde anchor til både koden og den fysiske opsætning, så systemet nu understøtter fire anchors. Derudover har vi forbedret visualiseringen, så den sidste kendte position vises i op til 10 sekunder.
+
+
